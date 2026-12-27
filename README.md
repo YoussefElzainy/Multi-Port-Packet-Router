@@ -4,6 +4,10 @@ A four-port packet router in Verilog HDL, developed as the final project of the 
 
 **Team:** Youssef Hossam Eldeen Elzainy, Fares Nagah Ibrahim, Yehia Omar
 
+## Overview Diagram
+
+![Multi-Port Packet Router overview diagram](docs/overview.png)
+
 ## Data Path
 
 Four synchronous FIFOs (depth 16) buffer the input ports. A round-robin arbiter selects a non-empty FIFO, and the routing block forwards each packet according to its destination field. Ports 0 to 2 connect to RAM nodes; port 3 is driven and observed by the testbench.
