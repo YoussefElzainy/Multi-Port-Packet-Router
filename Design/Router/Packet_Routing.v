@@ -6,7 +6,8 @@ module Packet_Routing #(
     input packet_valid,
     input port0_ready, port1_ready, port2_ready, port3_ready,
     output reg [DATA_WIDTH - 1: 0] port0_data, port1_data, port2_data, port3_data,
-    output reg port0_valid, port1_valid, port2_valid, port3_valid
+    output reg port0_valid, port1_valid, port2_valid, port3_valid,
+    output busy
 );
 
     localparam Dest0 = 2'b00,
@@ -17,6 +18,8 @@ module Packet_Routing #(
     reg [DATA_WIDTH-1:0] packet_reg;
     reg [1:0] destination_reg;
     reg packet_active;
+
+    assign busy = packet_active;
 
     always @(posedge clk) begin
 
@@ -128,4 +131,4 @@ module Packet_Routing #(
     end
     
 
-endmodule
+endmodule
