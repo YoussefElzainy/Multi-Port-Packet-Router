@@ -84,8 +84,9 @@ module FIFO_Arbiter_System #(
         if (!rst_n) begin
             selected_fifo <= 4'b0000;
         end
-        else if (Router_Ready) begin
-            selected_fifo <= {grant3, grant2, grant1, grant0};
+        else begin
+            // packet_valid is high for one cycle after each FIFO read
+            selected_fifo <= Router_Ready ? {grant3, grant2, grant1, grant0} : 4'b0000;
         end
     end
 
